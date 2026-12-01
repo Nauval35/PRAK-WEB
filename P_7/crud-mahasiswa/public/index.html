@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -94,10 +95,8 @@
   <h1>Data Mahasiswa</h1>
 
   <div class="toolbar">
-    <!-- Kolom pencarian real-time (Fitur 1) -->
     <div class="toolbar-row">
       <input type="text" id="searchInput" placeholder="Cari nama atau NIM...">
-      <!-- Indikator counter total mahasiswa (Fitur 3) -->
       <span id="counter">Total Mahasiswa Terdaftar: 0 Orang</span>
     </div>
   </div>
@@ -131,10 +130,8 @@
     const counterEl = document.getElementById("counter");
     const form = document.getElementById("mahasiswaForm");
 
-    // Daftar mahasiswa yang dipertahankan di memori (digunakan oleh fitur 1, 2, 3)
     let listMahasiswa = [];
 
-    // Ambil data mahasiswa dari backend
     async function fetchMahasiswa() {
       try {
         const res = await fetch(API_URL);
@@ -147,7 +144,6 @@
       }
     }
 
-    // Render tabel ke DOM
     function renderTable(data) {
       tableBody.innerHTML = "";
       if (data.length === 0) {
@@ -166,7 +162,6 @@
         tableBody.appendChild(tr);
       });
 
-      // Pasang event listener pada tombol hapus
       document.querySelectorAll(".delete").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.getAttribute("data-id");
@@ -175,16 +170,10 @@
       });
     }
 
-    // Update counter total mahasiswa (Fitur 3)
     function updateCounter() {
       counterEl.textContent = `Total Mahasiswa Terdaftar: ${listMahasiswa.length} Orang`;
     }
 
-    // ============================================================
-    // FITUR 1: Kolom Pencarian Real-Time (Search Filter di JavaScript)
-    // Event listener 'input' - setiap pengetikan menyaring tabel instan
-    // dengan listMahasiswa.filter(...)
-    // ============================================================
     function applyFilter() {
       const keyword = searchInput.value.trim().toLowerCase();
       const filtered = listMahasiswa.filter(
@@ -197,29 +186,17 @@
 
     searchInput.addEventListener("input", applyFilter);
 
-    // ============================================================
-    // FITUR 3: Indikator Counter Total Mahasiswa
-    // Nilai diperbarui setiap kali data berhasil ditambah atau dihapus
-    // ============================================================
-
-    // Tambah data mahasiswa
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const formData = new FormData(form);
       const obj = Object.fromEntries(formData.entries());
 
-      // ============================================================
-      // FITUR 2: Validasi Pencegahan NIM Duplikat di Frontend
-      // Gunakan .some() untuk cek apakah NIM sudah ada di listMahasiswa.
-      // Jika sudah ada, batalkan submit dan tampilkan alert.
-      // ============================================================
       if (listMahasiswa.some((m) => m.nim === obj.nim)) {
         alert("NIM sudah terdaftar!");
         return;
       }
 
-      // Kirim data ke backend via fetch()
       try {
         const res = await fetch(API_URL, {
           method: "POST",
@@ -231,14 +208,13 @@
 
         if (result.success) {
           form.reset();
-          fetchMahasiswa(); // perbarui daftar & counter setelah berhasil ditambah
+          fetchMahasiswa();
         }
       } catch (err) {
         alert(err.message);
       }
     });
 
-    // Hapus data mahasiswa
     async function hapusMahasiswa(id) {
       if (!confirm("Yakin ingin menghapus data ini?")) return;
       try {
@@ -249,14 +225,13 @@
         const result = await res.json();
 
         if (result.success) {
-          fetchMahasiswa(); // perbarui daftar & counter setelah berhasil dihapus
+          fetchMahasiswa();
         }
       } catch (err) {
         alert(err.message);
       }
     }
 
-    // Inisialisasi saat halaman dimuat
     fetchMahasiswa();
   </script>
 </body>
