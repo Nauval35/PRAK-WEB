@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --background: #080C16;
+  --foreground: #E9EDF2;
+  --card: #10243D;
+  --card-foreground: #E9EDF2;
+  --popover: #10243D;
+  --popover-foreground: #E9EDF2;
+  --primary: #55C9D5;
+  --primary-foreground: #080C16;
+  --secondary: #52758B;
+  --secondary-foreground: #E9EDF2;
+  --muted: #176F68;
+  --muted-foreground: #B7C2CC;
+  --accent: #B7C2CC;
+  --accent-foreground: #080C16;
+  --destructive: #dc2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #B7C2CC;
+  --input: #B7C2CC;
+  --ring: #55C9D5;
+
+  /* Brand palette */
+  --obsidian-black: #080C16;
+  --midnight-blue: #10243D;
+  --steel-blue: #52758B;
+  --aurora-cyan: #55C9D5;
+  --emerald-green: #176F68;
+  --royal-violet: #29234F;
+  --titanium-silver: #B7C2CC;
+  --pearl-white: #E9EDF2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand color utilities */
+  --color-obsidian: var(--obsidian-black);
+  --color-midnight: var(--midnight-blue);
+  --color-steel: var(--steel-blue);
+  --color-aurora: var(--aurora-cyan);
+  --color-emerald: var(--emerald-green);
+  --color-violet: var(--royal-violet);
+  --color-titanium: var(--titanium-silver);
+  --color-pearl: var(--pearl-white);
+
+  --font-sans: var(--font-geist-sans), Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-obsidian text-foreground;
+  }
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #080C16;
+    --foreground: #E9EDF2;
+    --card: #10243D;
+    --card-foreground: #E9EDF2;
+    --popover: #10243D;
+    --popover-foreground: #E9EDF2;
+  }
+}
+
+/* Aurora overlay utilities */
+.aurora-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, var(--aurora-cyan) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, var(--emerald-green) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, var(--royal-violet) 0%, transparent 50%);
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: aurora-shift 20s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-shift {
+  from { transform: translate3d(-10%, -5%, 0) rotate(0deg); }
+  to { transform: translate3d(10%, 5%, 0) rotate(5deg); }
+}
+
+/* Liquid glass effect */
+.liquid-glass {
+  background: rgba(16, 36, 61, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(185, 194, 204, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* prefers-reduced-motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

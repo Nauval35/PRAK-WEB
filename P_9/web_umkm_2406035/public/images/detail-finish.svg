@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080C16"/>
+      <stop offset="100%" stop-color="#10243D"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B7C2CC"/>
+      <stop offset="50%" stop-color="#55C9D5"/>
+      <stop offset="100%" stop-color="#E9EDF2"/>
+    </linearGradient>
+    <linearGradient id="blade-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52758B"/>
+      <stop offset="100%" stop-color="#10243D"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#29234F"/>
+      <stop offset="100%" stop-color="#10243D"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55C9D5" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#176F68" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#E9EDF2" stop-opacity="0.12"/>
+      <stop offset="60%" stop-color="#E9EDF2" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <ellipse cx="400" cy="180" rx="500" ry="160" fill="url(#spot)"/>
+  <rect x="-40" y="440" width="900" height="220" fill="url(#glow)" filter="url(#blur)"/>
+
+  <g>
+    <rect x="160" y="100" width="480" height="400" rx="20" fill="url(#blade-dark)" opacity="0.5"/>
+    <rect x="180" y="120" width="440" height="360" rx="16" fill="url(#blade)" opacity="0.85"/>
+    <line x1="180" y1="300" x2="620" y2="300" stroke="#E9EDF2" stroke-width="1.5" opacity="0.5"/>
+    <text x="400" y="320" font-family="Georgia, serif" font-size="18" fill="#10243D" text-anchor="middle">POLES CERMIN</text>
+  </g></svg>

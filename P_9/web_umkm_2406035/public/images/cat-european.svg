@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080C16"/>
+      <stop offset="100%" stop-color="#10243D"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B7C2CC"/>
+      <stop offset="50%" stop-color="#55C9D5"/>
+      <stop offset="100%" stop-color="#E9EDF2"/>
+    </linearGradient>
+    <linearGradient id="blade-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52758B"/>
+      <stop offset="100%" stop-color="#10243D"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#29234F"/>
+      <stop offset="100%" stop-color="#10243D"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55C9D5" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#176F68" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#E9EDF2" stop-opacity="0.12"/>
+      <stop offset="60%" stop-color="#E9EDF2" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <ellipse cx="400" cy="180" rx="500" ry="160" fill="url(#spot)"/>
+  <rect x="-40" y="440" width="900" height="220" fill="url(#glow)" filter="url(#blur)"/>
+<g transform="translate(400,300) rotate(-18)">
+  <g transform="translate(400,300) rotate(-25)">
+    <rect x="-280" y="-8" width="360" height="16" fill="url(#blade-dark)"/>
+    <path d="M -280 -8 Q 0 -8 50 0 L 50 8 L -280 8 Z" fill="url(#blade)" opacity="0.9"/>
+    <line x1="-280" y1="0" x2="48" y2="0" stroke="#E9EDF2" stroke-width="1.5" opacity="0.55"/>
+    <g transform="translate(50,0)">
+      <circle cx="0" cy="0" r="34" fill="url(#handle)"/>
+      <circle cx="0" cy="0" r="34" fill="none" stroke="#55C9D5" stroke-width="1.5" opacity="0.55"/>
+      <line x1="-34" y1="0" x2="34" y2="0" stroke="#E9EDF2" stroke-width="1.2" opacity="0.4"/>
+      <circle cx="0" cy="0" r="8" fill="#E9EDF2"/>
+      <rect x="0" y="30" width="10" height="130" fill="url(#handle)"/>
+      <rect x="0" y="160" width="10" height="130" fill="url(#handle)"/>
+      <rect x="-5" y="148" width="20" height="10" fill="#55C9D5" opacity="0.7"/>
+      <path d="M 0 290 L -20 336 L 20 336 Z" fill="#55C9D5"/>
+    </g>
+    <path d="M -280 -14 L -280 14" stroke="#E9EDF2" stroke-width="2.5"/>
+  </g>
+</g></svg>
